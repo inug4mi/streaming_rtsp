@@ -1,0 +1,21 @@
+# 1. Dar permisos de ejecución
+chmod +x start.sh scripts/*.sh
+
+# 2. (Opcional) Diagnosticar cámara primero
+bash scripts/diagnose.sh
+
+# 3. Arrancar todo
+bash start.sh
+
+# 4. Detener
+Ctrl+C   # o bash scripts/stop.sh
+
+------------------------------------------------------
+
+http://[tu-IP]:8080 en cualquier navegador.
+
+Por qué la arquitectura es así
+El navegador no puede consumir RTSP directamente — es una limitación del protocolo. La solución de menor latencia es:
+FFmpeg → RTSP → MediaMTX   (para VLC/FFplay ~100ms)
+FFmpeg → MPEG1 → WebSocket → JSMpeg en browser (~200-400ms)
+JSMpeg es el player más liviano que existe para este propósito — pesa 60KB y está diseñado exactamente para streaming de baja latencia en navegador.
